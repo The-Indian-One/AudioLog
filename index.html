@@ -1,0 +1,83 @@
+# AudioLog — Capacitor Mobile App Setup
+
+## What you need installed
+- Node.js (https://nodejs.org) — LTS version
+- For iOS: a Mac with Xcode installed
+- For Android: Android Studio installed
+
+---
+
+## Step 1 — Install dependencies
+
+Open a terminal/command prompt in this folder and run:
+
+```
+npm install
+```
+
+---
+
+## Step 2 — Initialize Capacitor
+
+```
+npx cap init audiolog com.audiolog.app --web-dir src
+```
+
+---
+
+## Step 3 — Add platforms
+
+For Android:
+```
+npx cap add android
+```
+
+For iOS (Mac only):
+```
+npx cap add ios
+```
+
+---
+
+## Step 4 — Sync your web app into the native projects
+
+```
+npx cap sync
+```
+
+Run this every time you update index.html.
+
+---
+
+## Step 5 — Open in Android Studio / Xcode
+
+Android:
+```
+npx cap open android
+```
+Then in Android Studio: Run → Run 'app' (pick your device or emulator)
+
+iOS:
+```
+npx cap open ios
+```
+Then in Xcode: Product → Run (pick your simulator or device)
+
+---
+
+## App icons & splash screen
+
+Place your icon files in:
+- `src/icons/icon-192.png`  (192×192)
+- `src/icons/icon-512.png`  (512×512)
+
+Then run `npx cap sync` again.
+
+---
+
+## Note on tab audio capture
+
+The `getDisplayMedia` API (tab audio capture) is a browser feature and
+won't work inside a native WebView on mobile. The app will still work
+for tracking session time and viewing reports — volume tracking via
+tab audio requires a desktop Chrome browser.
